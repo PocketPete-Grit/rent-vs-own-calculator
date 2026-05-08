@@ -2,53 +2,42 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Rent Assessment</title>
-    <style>
-        body { font-family: 'Helvetica Neue', sans-serif; background: #f4f6f8; display: flex; justify-content: center; padding: 20px; }
-        .container { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); max-width: 500px; width: 100%; text-align: center; }
-        h1 { color: #2c3e50; margin-bottom: 10px; }
-        .address { color: #7f8c8d; font-size: 0.9em; margin-bottom: 30px; }
-        .btn { display: inline-block; background: #2563eb; color: white; padding: 15px 30px; text-decoration: none; border-radius: 6px; font-weight: bold; margin-top: 20px; width: 100%; box-sizing: border-box; }
-        .stat-box { background: #fee2e2; border-left: 5px solid #ef4444; padding: 20px; margin: 15px 0; border-radius: 4px; text-align: left; }
-        .stat-label { font-size: 0.85em; color: #7f8c8d; text-transform: uppercase; letter-spacing: 1px; }
-        .stat-value { font-size: 1.8em; font-weight: bold; color: #2c3e50; }
-        .footer { margin-top: 30px; font-size: 0.8rem; color: #bdc3c7; }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a84ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Calorie">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="app.css">
+    <title>Calorie — Live Surplus / Deficit</title>
 </head>
 <body>
-    <div class="container">
-        <h1 id="greeting">Hi Tenant,</h1>
-        <p class="address" id="address_display">Loading Property Data...</p>
-        <div class="stat-box">
-            <div class="stat-label">Estimated Rent Paid (2 Years)</div>
-            <div class="stat-value" id="rent_paid">$0</div>
-        </div>
-        <div class="stat-box" style="background: #e0f2fe; border-left-color: #0ea5e9;">
-            <div class="stat-label">Landlord's Equity Gained</div>
-            <div class="stat-value" id="landlord_gain">$0</div>
-            <small style="color: #555; display: block; margin-top: 5px;">(Using your money)</small>
-        </div>
-        <p style="margin-top: 30px;">
-            Prices are shifting in <span id="city_display">Long Island</span>. 
-            You might be able to lock in a mortgage for similar to what you pay now.
-        </p>
-        <a href="sms:6312518489" class="btn">Text Peter: "Show Me Options"</a>
-        <div class="footer">RE/MAX Integrity Leaders | Fair Housing Notice</div>
-    </div>
-    <script>
-        function getParam(name) { return new URLSearchParams(window.location.search).get(name); }
-        const name = getParam('n') || "Neighbor";
-        const address = getParam('a') || "your home";
-        const city = getParam('c') || "Long Island";
-        const monthlyRent = parseInt(getParam('r')) || 3500;
-        const years = 2;
-        
-        document.getElementById('greeting').innerText = `Hi ${name},`;
-        document.getElementById('address_display').innerText = `Analysis for: ${address}`;
-        document.getElementById('city_display').innerText = city;
-        document.getElementById('rent_paid').innerText = "$" + (monthlyRent * 12 * years).toLocaleString();
-        document.getElementById('landlord_gain').innerText = "~$" + Math.round(monthlyRent * 12 * years * 0.7).toLocaleString();
-    </script>
+    <main id="view-root" aria-live="polite"></main>
+
+    <nav id="tab-bar" role="tablist">
+        <button class="tab" data-view="today" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Today</span>
+        </button>
+        <button class="tab" data-view="food" role="tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8a3 3 0 0 0 3 3v7M10 3v8M14 3c-1 2-1 5 0 7 .8 1.5 2 1.5 2 1.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Food</span>
+        </button>
+        <button class="tab" data-view="exercise" role="tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6M20 9v6M7 6v12M17 6v12M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Exercise</span>
+        </button>
+        <button class="tab" data-view="history" role="tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>History</span>
+        </button>
+        <button class="tab" data-view="profile" role="tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>
